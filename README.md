@@ -78,26 +78,6 @@ After each step, tensions are **clipped to [τ_min, τ_max]**. Edges that reach 
 
 ## Quick start
 
-```python
-from atn_model import *
-from atn_analysis import *
-
-# 1. Build tissue
-res0 = build_minimal_atn(n_layers=6, rel_noise=0.1, seed=1)
-
-# 2. Simulate
-traj = simulate_atn(res0, n_steps=200, dt=0.05, sigma=0.1,
-                    tau_min=0.1, area_constraint=True, area_weight=500.0)
-
-# 3. Write output
-write_simulation_output(traj, output_dir='simulation/run1')
-
-# 4. Analyse
-times, ids, positions, _ = read_atom_sequence('simulation/run1')
-velocities = compute_velocities(positions, dt=0.1)
-lags, vacf, _ = velocity_autocorrelation(velocities, max_lag=20, subtract_mean=True)
-```
-
 See `runnning_atn.ipynb` for a complete worked example including plots.
 
 ---
