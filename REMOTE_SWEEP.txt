@@ -1,0 +1,38 @@
+ATN sweep on a remote Linux computer (VS Code Remote SSH)
+
+Use Python 3.12 or 3.13. From the cloned repository:
+
+  python3 -m venv .venv
+  source .venv/bin/activate
+  python -m pip install -r requirements-sweep.txt
+  MPLBACKEND=Agg python smoke_test_sweep.py
+
+The smoke test uses a tiny simulation and synthetic reference curve; it does
+not validate agreement with the experimental data.
+
+Run in tmux so disconnecting SSH does not terminate the computation:
+
+  tmux new -s atn-sweep
+  source .venv/bin/activate
+  MPLBACKEND=Agg python -u area_correlation_sweep.py --config area_correlation_sweep_config.json --experiment analysis_outputs/cross_correlations/experimental_projected_velocity_cell_area.csv --output sweep_results/screening_v1 > sweep.log 2>&1
+
+Detach: Ctrl-B, then D. Reattach: tmux attach -t atn-sweep
+Inspect progress in another terminal: tail -f sweep.log
+
+The configuration specifies 9 dynamics runs, 3 shape fits per dynamics run,
+10-minute sampling, a burn-in of at least 1000 stored frames and 5 restoring
+times, and 2000 minutes of post-burn data. One seed is screening only.
+Confirm stationarity and validate shortlisted settings with additional seeds.
+Experimental calibration: 10 minutes per frame.
+
+Outputs: config.json, per-run JSON/CSV, ranking.csv, best_area_overlays.png.
+Use a new output directory for different parameters or reference data.
+Resume by rerunning the same command. Completed trajectory groups are reused;
+interrupted simulations restart from the beginning of their group. Failed
+completed groups are recorded and also reused; use a new output directory
+when retrying failures. Do not run simultaneous processes into one directory.
+
+Record the source version before launching: git rev-parse HEAD
+Do not pull code changes into a running job's checkout.
+Raw microscopy data and the interactive notebooks are not required for this
+standalone sweep. Keep sweep results, .venv, and logs out of commits.

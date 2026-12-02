@@ -1,0 +1,38 @@
+{
+  "tau_relax": [
+    20.0,
+    40.0,
+    70.0
+  ],
+  "restore_time": [
+    100.0,
+    200.0,
+    300.0
+  ],
+  "bulk_shear_ratio": [
+    0.25,
+    1.0,
+    4.0
+  ],
+  "seeds": [
+    3
+  ],
+  "relative_tension_std": 0.15,
+  "mean_tension": 5.0,
+  "nx": 8,
+  "ny": 8,
+  "initial_seed": 1,
+  "initial_disorder": 0.02,
+  "dt": 0.05,
+  "store_every": 10,
+  "minutes_per_sim_time": 1.0,
+  "sample_minutes": 10.0,
+  "post_burn_minutes": 2000.0,
+  "minimum_burn_stored_frames": 1000,
+  "burn_restore_multiples": 5.0,
+  "max_lag_minutes": 300.0,
+  "min_samples": 20,
+  "experiment_minutes_per_frame": 10.0,
+  "score_exclude_near_zero_minutes": 20.0,
+  "minimum_physical_edge": 1e-05
+}
