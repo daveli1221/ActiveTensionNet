@@ -1,0 +1,11 @@
+Portable notebooks are in notebooks/. Local originals remain unchanged.
+
+Install: python -m pip install -r requirements-notebooks.txt
+In VS Code Remote SSH select this environment as the notebook kernel.
+
+running_atn_isogonal_pbc.ipynb: Stage 1 dynamics and Stage 2 isogonal shape selection; helper definitions precede Stage 1 correlations. Runs can be long.
+experimental_data_analysis.ipynb: full experimental pipeline. Raw images and tracking files are required to recompute it and are not included.
+compare_sweep_with_experiment.ipynb: compare saved sweep curves with experiment without raw images or live kernels. Set SWEEP_DIR to your sweep output directory.
+
+Experimental reference curves and metadata are in analysis_outputs/cross_correlations/. Experimental acquisition is 10 minutes/frame. Linear-fit edge curves use 3, 5, 7, or 9-frame windows; area curves use central differences.
+Source notebooks have outputs cleared to keep clones small; rerun cells to generate plots. See REMOTE_SWEEP.txt to launch the standalone sweep.

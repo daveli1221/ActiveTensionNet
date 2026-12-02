@@ -1,0 +1,4 @@
+-r requirements-sweep.txt
+ipykernel
+tifffile
+pillow

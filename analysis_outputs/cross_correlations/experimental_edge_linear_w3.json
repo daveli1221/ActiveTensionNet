@@ -1,0 +1,10 @@
+{
+  "lag_unit": "frame",
+  "sample_interval": 1.0,
+  "velocity_estimator": "local linear fit",
+  "velocity_window_frames": 3,
+  "velocity": "raw junction velocity, signed inward projection",
+  "observable": "straight endpoint-to-endpoint edge length",
+  "common_observations": true,
+  "lag_convention": "velocity(t) versus observable(t + lag)"
+}

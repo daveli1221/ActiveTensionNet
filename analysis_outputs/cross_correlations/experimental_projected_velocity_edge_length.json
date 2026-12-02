@@ -1,0 +1,13 @@
+{
+  "lag_convention": "velocity(t) versus observable(t + lag)",
+  "normalization": "Segment temporal means removed; pooled Pearson at each lag",
+  "velocity_difference": "central difference",
+  "source": "experiment",
+  "lag_unit": "frame",
+  "sample_interval": 1.0,
+  "velocity": "raw junction velocity, signed projection",
+  "minimum_segment_samples": 20,
+  "observable": "straight endpoint-to-endpoint edge length",
+  "direction": "junction toward other endpoint",
+  "endpoint_sampling": "both endpoints when eligible"
+}
