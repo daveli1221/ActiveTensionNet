@@ -1036,6 +1036,8 @@ def simulate_atn(
     reference_mode=None,
     cell_area_reference=None,
     cell_area_weight=1.0,
+    frame_callback=None,
+    retain_results=True,
 ):
     """
     Simulate tension dynamics on a fixed ATN topology (no T1 transitions).
@@ -1113,11 +1115,22 @@ def simulate_atn(
     verbose : bool
         Print detailed per-step diagnostics (default False).
 
+    frame_callback : callable or None
+        Called as frame_callback(step, result) for initial and stored frames.
+        Standard tension integrator only. Exceptions propagate to the caller.
+    retain_results : bool
+        False avoids retaining trajectory frames and returns an empty list.
+        Use with frame_callback to stream long trajectories to disk.
+
     Returns
     -------
     results : list of ATNResult
         Stored frames (includes the initial frame as frame 0).
     """
+    # Optional streaming hook; default behavior and numerical integration are unchanged.
+    # callback(step, result) runs on the initial and each stored frame.
+    if feedback in ("mechanosensitive", "staddon") and (frame_callback is not None or not retain_results):
+        raise ValueError("Streaming callbacks are supported only by the standard tension integrator.")
     if reference_mode not in (None, "tension", "area", "both"):
         raise ValueError("reference_mode must be None, 'tension', 'area', or 'both'")
     if reference_mode is not None and feedback not in ("restoring", "expVACF"):
@@ -1210,7 +1223,9 @@ def simulate_atn(
             triangle_shifts=triangle_shifts,
         )
 
-    results = [initial_result]
+    results = [initial_result] if retain_results else []
+    if frame_callback is not None:
+        frame_callback(0, initial_result)
 
     _status_map = {-1: "maxfev", 0: "???", 1: "gtol", 2: "ftol", 3: "xtol", 4: "both"}
 
@@ -1295,7 +1310,10 @@ def simulate_atn(
                     f"clamped={res.n_clamped}/{len(res.triangles)}", refresh=False)
 
             if step % store_every == 0:
-                results.append(res)
+                if frame_callback is not None:
+                    frame_callback(step, res)
+                if retain_results:
+                    results.append(res)
 
     return results
 
